@@ -10,8 +10,16 @@ This encodes the input features into the angle of the Z gates. This is a trivial
 ![First-order Pauli Z](https://user-images.githubusercontent.com/19257435/125150806-92969300-e110-11eb-81db-9dc22f36e569.png)
 
 ### 2. Second-order Pauli Z (Product)
-This encodes the input features once as in the first-order case, and then introduces higher-order features by multiplying features into the angles of an RZZ gate (decomposed into CNOT, Z, CNOT).
+This encodes the input features once as in the first-order case, and then introduces higher-order features by multiplying features into the angles of an RZZ gate (decomposed into CNOT, RZ, CNOT). This feature map is hard to simulate classically so it might offer an advantage over classical models.
 
 ![Second-order Pauli Z](https://user-images.githubusercontent.com/19257435/125151138-fa4ddd80-e112-11eb-90d9-b64620ffe250.png)
+
+## Variational layer
+We will only use the following ansatz in our experiments:
+
+### Efficient SU2
+This is a hardware-efficient SU(2) 2-local circuit which consists of single-qubit unitaries and CNOT entanglements.
+
+![EfficientSU2](https://user-images.githubusercontent.com/19257435/125151476-71d03c80-e114-11eb-9b41-f3620d4388da.png)
 
 
