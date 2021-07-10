@@ -15,7 +15,7 @@ This encodes the input features once as in the first-order case, and then introd
 ![Second-order Pauli Z](https://user-images.githubusercontent.com/19257435/125151138-fa4ddd80-e112-11eb-90d9-b64620ffe250.png)
 
 ## Variational layer
-We will only use the following ansatz in our experiments:
+Since the feature map tends to be the subject of focus in VQCs, we will fix our variational layer in our experiments to only use the following ansatz:
 
 ### Efficient SU2
 This is a hardware-efficient SU(2) 2-local circuit which consists of single-qubit unitaries and CNOT entanglements.
