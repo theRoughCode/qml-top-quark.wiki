@@ -7,7 +7,7 @@ In this page, we will explore the experiments conducted.
 | Num epochs  | 10    |
 | Batch size  | 64    |
 
-As a quick baseline, we compare the performance of the various feature maps. In each model, the encoding and variational layers are repeated twice.
+As a quick baseline, we compare the performance of the various feature maps. In each model, the encoding and variational layers are repeated twice. The last qubit is measured and used as the readout qubit.
 
 ![image](https://user-images.githubusercontent.com/19257435/125151675-e788d800-e115-11eb-9288-fcc980d19f85.png)
 
@@ -62,3 +62,58 @@ We vary the number of input variables `N` and see how performance changes.
 ![image](https://user-images.githubusercontent.com/19257435/125152633-dd69d800-e11b-11eb-999a-b970c6cf4a11.png)
 
 In this experiment, we clearly see that the performance increases as we increase `N`. This could be due to an increase in number of parameters, but it is unlikely. Furthermore, the fact that the previous experiments have yielded similar results might be because that ~0.83 was the best any model could do with only 3 parameters. It would be interesting to repeat the previous experiments with `N=6` or `N=9`.
+
+#### Measure all qubits
+In [Abbas et. al](https://arxiv.org/abs/2011.00027), all qubits are measured to get the classical output `y`. We test this out:
+
+| Trainable Params | Time (s) / epoch | Test AUC |
+| :--------------: | :--------------: | :------: |
+|        22        |    1737 (P100)   |  0.8303  |
+
+![image](https://user-images.githubusercontent.com/19257435/125152794-34bc7800-e11d-11eb-8287-e805d222bb6b.png)
+
+We get similar performance, but with 1 less trainable parameter.
+
+### Second-order Pauli Z feature map
+
+| Num samples   | Full dataset |
+|:--------------|:-------------|
+| Num epochs    | 10           |
+| Batch size    | 64           |
+| Learning rate | 0.001        |
+
+
+We conduct a series of experiments using the [[second-order feature map|Variational-Quantum-Classifier#2-second-order-pauli-z-product]]. 
+Unless otherwise stated, the following parameters are used:
+
+| Number of input variables (N) | 3                    |
+| :---------------------------- | :------------------- |
+| ec                            | 2                    |
+| ac                            | 2                    |
+| Loss                          | Binary cross-entropy |
+| Final classical (dense) layer | Yes                  |
+| Measurement strategy          | Last qubit           |
+| Entanglement layout           | Linear               |
+
+
+
+|     Experiment    | Trainable Params | Time (s) / epoch | Test AUC |
+| :---------------: | :--------------: | :--------------: | :------: |
+|                   |        23        |    2224 (V100)   |  0.8281  |
+| Full entanglement |        23        |    3005 (V100)   |  0.8287  |
+|    Measure all    |        22        |    1842 (P100)   |  0.8291  |
+
+![image](https://user-images.githubusercontent.com/19257435/125152933-494d4000-e11e-11eb-9a39-e63d22b44c74.png)
+
+We see that there is no difference between the first-order encoding vs. the second-order encoding. This is surprising, but, as mentioned previously, might just be a limit with `N=3`. Thus, we should repeat this experiment with `N>3`. Once again, we see that measuring all qubits give the same performance with fewer trainable parameters.
+
+TODO: Insert AUC plot
+
+#### 6 variables
+In this experiment, we use 6 input variables with 1 encoding copy and a "measure all" readout strategy.
+
+| Trainable Params | Time (s) / epoch | Test AUC |
+| :--------------: | :--------------: | :------: |
+|        43        |    2892 (P100)   |  0.8542  |
+
+TODO: Insert AUC plot
