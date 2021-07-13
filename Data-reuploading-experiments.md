@@ -105,6 +105,6 @@ We now experiment with multiple qubits. Following the results of previous experi
 |   (3, 2)   |        76        |    1898 (V100)   |  0.8668  |
 |   (6, 1)   |        79        |    2015 (P100)   |          |
 
-![image](https://user-images.githubusercontent.com/19257435/125515128-993cf474-f10c-4fcd-961a-6b51caff025c.png)
+![image](https://user-images.githubusercontent.com/19257435/125533995-77f10581-7992-46d2-802c-6fd79c95fd70.png)
 
 Again, we see that increasing the number of qubits while keeping `D = Q * L` the same offers similar performance.
