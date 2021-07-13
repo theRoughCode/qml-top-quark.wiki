@@ -14,3 +14,6 @@ The above layers are repeated `l` times (e.g. `U(θ) * U(x) * ... * U(θ) * U*(x
 
 ## Compressed version
 The authors of the paper also introduce a compressed version in which the encoding and variational layers can be done in a single step: `U(x, θ) = U(x + θ)`. Additionally, they suggest adding weights to each input feature which would function similarly to weights in a classical neural network: `U(x, θ) = U(w * x + θ)`.
+
+## Multiple qubits
+Extending the single-qubit data reuploading classifier to the multi-qubit case is not obvious. The authors of the paper suggest duplicating the layout across each qubit with the possibility of entanglement.
