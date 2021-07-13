@@ -57,3 +57,19 @@ Adding weights and bias to the input features is similar to adding a classical d
 ![image](https://user-images.githubusercontent.com/19257435/125510528-c10c47c5-e737-4c37-bbba-c1028baa56d3.png)
 
 Even though the dense layer has more trainable parameters and has potentially more power because they consider all inputs, it has a similar performance to the compressed + weighted version. A possible explanation is that ~0.83 is the best performance we can get from 3 input variables.
+
+### Multi-qubit classifier
+We now see if we can get any performance improvement from using more qubits. Again, we use `N = 3`. We also use the notation `(Q, L)` to denote the number of qubits `Q` and layers `L` used. By default, only the last qubit will be measured. We also experiment with measuring all qubits and feeding the output into a classical dense layer with sigmoid activation.
+
+Following the results of the single-qubit experiments, we will be using the compressed + weighted architecture.
+
+|      Experiment     | Trainable Params | Time (s) / epoch | Test AUC |
+| :-----------------: | :--------------: | :--------------: | :------: |
+|        (2, 3)       |        38        |    984 (P100)    |  0.8329  |
+|        (3, 2)       |        38        |    987 (V100)    |  0.8292  |
+| (2, 3), measure all |        39        |    1077 (P100)   |  0.8333  |
+| (3, 2), measure all |        40        |    1139 (P100)   |  0.8299  |
+
+![image](https://user-images.githubusercontent.com/19257435/125512381-8c2f0c79-de2d-48ae-b9e0-68e98a9cca9e.png)
+
+We see that all of the experiments provided similar performance. However, there is a _slight_ improvement with the experiments that measured all its qubits when compared to the single-qubit readout.
