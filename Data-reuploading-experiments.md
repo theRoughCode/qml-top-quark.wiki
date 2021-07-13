@@ -73,3 +73,22 @@ Following the results of the single-qubit experiments, we will be using the comp
 ![image](https://user-images.githubusercontent.com/19257435/125512381-8c2f0c79-de2d-48ae-b9e0-68e98a9cca9e.png)
 
 We see that all of the experiments provided similar performance. However, there is a _slight_ improvement with the experiments that measured all its qubits when compared to the single-qubit readout. From these experiments, we see that increasing the number of qubits has no performance gain. However, there is also no performance loss. Thus, in the NISQ era where shallow-depth circuits are preferred, it might be preferable to use a higher number of qubits in exchange for a shallower circuit.
+
+### 6 variables
+We've seen a similar plateau in performance as in [[VQC Experiments]] with `N = 3` input variables. We saw in those experiments that increasing the number of input variables offered a jump in performance. We verify below that increasing the number of input variables with data reuploading offers a performance gain as well.
+
+### Single qubit
+
+|           Experiment           | Trainable Params | Time (s) / epoch | Test AUC |
+| :----------------------------: | :--------------: | :--------------: | :------: |
+|      (1, 6)     Compressed     |        38        |    1740 (V100)   |  0.8415  |
+| (1, 6)   Compressed + weighted |        74        |    1823 (V100)   |  0.8665  |
+| (1, 3)   Compressed + weighted |        38        |    1573 (P100)   |  0.8657  |
+
+![image](https://user-images.githubusercontent.com/19257435/125514115-d88b58df-e7be-4567-b44d-8ea80429773c.png)
+
+Similar to the `N = 3` case, the weighted case offered better performance by `~0.02`.
+
+![image](https://user-images.githubusercontent.com/19257435/125514159-1fbfd273-a8e1-4d15-8249-70bd4e9dadee.png)
+
+Using half the number of layers (and hence almost half the number of parameters) gives almost similar results. This confirms that the weighted inputs offers greater performance than the non-weighted inputs.
