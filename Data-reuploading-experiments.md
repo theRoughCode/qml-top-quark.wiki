@@ -72,4 +72,4 @@ Following the results of the single-qubit experiments, we will be using the comp
 
 ![image](https://user-images.githubusercontent.com/19257435/125512381-8c2f0c79-de2d-48ae-b9e0-68e98a9cca9e.png)
 
-We see that all of the experiments provided similar performance. However, there is a _slight_ improvement with the experiments that measured all its qubits when compared to the single-qubit readout.
+We see that all of the experiments provided similar performance. However, there is a _slight_ improvement with the experiments that measured all its qubits when compared to the single-qubit readout. From these experiments, we see that increasing the number of qubits has no performance gain. However, there is also no performance loss. Thus, in the NISQ era where shallow-depth circuits are preferred, it might be preferable to use a higher number of qubits in exchange for a shallower circuit.
