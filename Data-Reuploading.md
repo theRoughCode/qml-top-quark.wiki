@@ -17,3 +17,5 @@ The authors of the paper also introduce a compressed version in which the encodi
 
 ## Multiple qubits
 Extending the single-qubit data reuploading classifier to the multi-qubit case is not obvious. The authors of the paper suggest duplicating the layout across each qubit with the possibility of entanglement.
+
+The experiments can be found in [[Data reuploading experiments]].
