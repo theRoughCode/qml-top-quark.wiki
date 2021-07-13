@@ -7,7 +7,7 @@ In this page, we will explore the data reuploading experiments conducted.
 | Num epochs  | 10    |
 | Batch size  | 64    |
 
-As a quick baseline, we compare the performance with varying number of qubits and layers. In the multi-qubit models, CZ entangling is used between layers and the last qubit is measured and used as the readout qubit and fed into a single dense layer with a sigmoid activation. These models were chosen so that each model had the same number of trainable parameters (20).
+As a quick baseline, we compare the performance with varying number of qubits and layers. In the multi-qubit models, CZ entangling is used between layers and the last qubit is measured and used as the readout qubit and fed into a single dense layer with a sigmoid activation. These models were chosen so that `D = 6`, where `D = Q * L`, `Q` is the number of qubits and `L` is the number of layers. As a result, each model has the same number of trainable parameters (20).
 
 ![image](https://user-images.githubusercontent.com/19257435/125495034-b25eaf24-8aa9-4518-a938-34c4b83201a5.png)
 
@@ -77,7 +77,7 @@ We see that all of the experiments provided similar performance. However, there 
 ### 6 variables
 We've seen a similar plateau in performance as in [[VQC Experiments]] with `N = 3` input variables. We saw in those experiments that increasing the number of input variables offered a jump in performance. We verify below that increasing the number of input variables with data reuploading offers a performance gain as well.
 
-### Single qubit
+#### Single qubit
 
 |           Experiment           | Trainable Params | Time (s) / epoch | Test AUC |
 | :----------------------------: | :--------------: | :--------------: | :------: |
@@ -92,3 +92,19 @@ Similar to the `N = 3` case, the weighted case offered better performance by `~0
 ![image](https://user-images.githubusercontent.com/19257435/125514159-1fbfd273-a8e1-4d15-8249-70bd4e9dadee.png)
 
 Using half the number of layers (and hence almost half the number of parameters) gives almost similar results. This confirms that the weighted inputs offers greater performance than the non-weighted inputs.
+
+#### Multiple qubits
+We now experiment with multiple qubits. Following the results of previous experiments, we will use the following architecture:
+- weighted + compressed
+- tanh activation
+- measure all qubits and feed into dense layer
+
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+|   (2, 3)   |        75        |    2464 (V100)   |  0.8673  |
+|   (3, 2)   |        76        |    1898 (V100)   |  0.8668  |
+|   (6, 1)   |        79        |    2015 (P100)   |          |
+
+![image](https://user-images.githubusercontent.com/19257435/125515128-993cf474-f10c-4fcd-961a-6b51caff025c.png)
+
+Again, we see that increasing the number of qubits while keeping `D = Q * L` the same offers similar performance.
