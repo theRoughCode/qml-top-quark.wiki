@@ -105,9 +105,12 @@ Unless otherwise stated, the following parameters are used:
 
 ![image](https://user-images.githubusercontent.com/19257435/125152933-494d4000-e11e-11eb-9a39-e63d22b44c74.png)
 
-We see that there is no difference between the first-order encoding vs. the second-order encoding. This is surprising, but, as mentioned previously, might just be a limit with `N=3`. Thus, we should repeat this experiment with `N>3`. Once again, we see that measuring all qubits give the same performance with fewer trainable parameters.
+We see that there is no difference between the first-order encoding vs. the second-order encoding. This is surprising, but, as mentioned previously, might just be a limit with `N=3`. Thus, we should repeat this experiment with `N>3`. Once again, we see that measuring all qubits give the same performance with fewer trainable parameters. There is also no difference in performance between the full or linear entangling layout, so we will stick with the linear entangling layer as it is simpler.
 
-TODO: Insert AUC plot
+![image](https://user-images.githubusercontent.com/19257435/125840086-ea9ce078-e9ed-4073-b9bd-59dfda0a1c2f.png)
+
+Measuring all the qubits instead of a single qubit gives us similar (and _slightly_ better) results with 1 fewer training parameter. Thus, we will measure all qubits in future experiments.
+
 
 #### 6 variables
 In this experiment, we use 6 input variables with 1 encoding copy and a "measure all" readout strategy.
