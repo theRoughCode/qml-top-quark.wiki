@@ -4,5 +4,7 @@ This architecture is a combination of the VQC model found in [[Variational Quant
 
 ![image](https://user-images.githubusercontent.com/19257435/125844431-988109f1-61a6-4712-9f7b-0f23b876a3e6.png)
 
+Experiments can be found in [[Reuploading VQC Experiments]].
+
 
 
