@@ -27,3 +27,12 @@ Here, `ec` and `ac` stand for "encoding copies" and "ansatz copies", respectivel
 | Single readout |        23        |           2021           |  0.8396  |
 |     `L = 3`    |        29        | 2740 (P100), 2408 (V100) |  0.8277  |
 |    Weighted    |        52        |        3152 (P100)       |  0.8336  |
+
+![image](https://user-images.githubusercontent.com/19257435/125846314-273826cf-a008-4bc4-b44a-131a5632818d.png)
+
+Similar to the experiments in previous architectures, we see that measuring all qubits gives us similar (but _slightly_ better) performance with lesser trainable parameters.
+
+![image](https://user-images.githubusercontent.com/19257435/125846525-5c647326-3128-4bf6-ac91-ece3ebeea9f1.png)
+There is no difference between the weighted vs non-weighted version, even though the weighted version has almost double the number of parameters. This could be due to a limit with `N = 3` input variables. We should repeat the experiment with `N = 6` to verify.
+
+TODO: AUC plot for L = 3
