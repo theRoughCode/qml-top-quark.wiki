@@ -103,7 +103,7 @@ We now experiment with multiple qubits. Following the results of previous experi
 | :--------: | :--------------: | :--------------: | :------: |
 |   (2, 3)   |        75        |    2464 (V100)   |  0.8673  |
 |   (3, 2)   |        76        |    1898 (V100)   |  0.8668  |
-|   (6, 1)   |        79        |    2015 (P100)   |          |
+|   (6, 1)   |        79        |    2015 (P100)   |  0.8679  |
 
 ![image](https://user-images.githubusercontent.com/19257435/125533995-77f10581-7992-46d2-802c-6fd79c95fd70.png)
 
