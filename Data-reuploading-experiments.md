@@ -1,6 +1,6 @@
 In this page, we will explore the data reuploading experiments conducted.
 
-### Initial comparison of feature maps
+### Initial comparison
 
 | Num samples | 10000 |
 |:------------|:------|
@@ -108,3 +108,14 @@ We now experiment with multiple qubits. Following the results of previous experi
 ![image](https://user-images.githubusercontent.com/19257435/125533995-77f10581-7992-46d2-802c-6fd79c95fd70.png)
 
 Again, we see that increasing the number of qubits while keeping `D = Q * L` the same offers similar performance.
+
+If we double the number of parameters, we get the following results:
+
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+|   (3, 4)   |        76        |    3071 (P100)   |  0.8677  |
+|   (6, 2)   |        79        |    3860 (V100)   |  0.8663  |
+
+![image](https://user-images.githubusercontent.com/19257435/127195980-f95ce911-36f0-4992-8f2d-d76d797bf3fd.png)
+
+In this experiment, we see that doubling the number of parameters yielded no improvement.
