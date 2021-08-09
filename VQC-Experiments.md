@@ -112,11 +112,14 @@ We see that there is no difference between the first-order encoding vs. the seco
 Measuring all the qubits instead of a single qubit gives us similar (and _slightly_ better) results with 1 fewer training parameter. Thus, we will measure all qubits in future experiments.
 
 
-#### 6 variables
-In this experiment, we use 6 input variables with 1 encoding copy and a "measure all" readout strategy.
+#### 6, 9 variables
+In this experiment, we use 6 and 9 input variables with 1 encoding copy (w/ linear entanglement), 2 ansatz copies, and a "measure all" readout strategy.
 
-| Trainable Params | Time (s) / epoch | Test AUC |
-| :--------------: | :--------------: | :------: |
-|        43        |    2892 (P100)   |  0.8542  |
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+| 6 vars     | 43               | 3305 (V100)      | 0.8509   |
+| 9 vars     | 64               | 5367 (P100)      | 0.8732   |
 
-TODO: Insert AUC plot
+![image](https://user-images.githubusercontent.com/19257435/128784699-8422aeb3-0499-42b6-bb5f-a93c193b06c8.png)
+
+Similar to the results from the first-order experiments, increasing `N` provides significant performance improvements. Furthermore, in the `N = 6` and `N = 9` case, we get better results from the second-order experiments, as expected.
