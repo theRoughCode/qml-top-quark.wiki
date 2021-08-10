@@ -117,9 +117,13 @@ In this experiment, we use 6 and 9 input variables with 1 encoding copy (w/ line
 
 | Experiment | Trainable Params | Time (s) / epoch | Test AUC |
 | :--------: | :--------------: | :--------------: | :------: |
-| 6 vars     | 43               | 3305 (V100)      | 0.8509   |
-| 9 vars     | 64               | 5367 (P100)      | 0.8732   |
+| N = 6      | 43               | 3305 (V100)      | 0.8509   |
+| N = 9      | 64               | 5367 (P100)      | 0.8732   |
 
 ![image](https://user-images.githubusercontent.com/19257435/128784699-8422aeb3-0499-42b6-bb5f-a93c193b06c8.png)
 
-Similar to the results from the first-order experiments, increasing `N` provides significant performance improvements. Furthermore, in the `N = 6` and `N = 9` case, we get better results from the second-order experiments, as expected.
+Similar to the results from the first-order experiments, increasing `N` provides significant performance improvements.
+
+![image](https://user-images.githubusercontent.com/19257435/128790130-6fbfdb60-ca27-4234-9b0c-421ea6fa7bcf.png)
+
+Furthermore, in the `N = 6` and `N = 9` case, we get better results from the second-order experiments, as expected.
