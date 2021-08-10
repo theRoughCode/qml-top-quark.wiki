@@ -119,3 +119,26 @@ If we double the number of parameters, we get the following results:
 ![image](https://user-images.githubusercontent.com/19257435/127195980-f95ce911-36f0-4992-8f2d-d76d797bf3fd.png)
 
 In this experiment, we see that doubling the number of parameters yielded no improvement.
+
+### 9 variables
+
+Unless otherwise stated, the following parameters are used:
+
+| Num samples                   | Full dataset         |
+| :---------------------------- | :------------------- |
+| Num epochs                    | 10                   |
+| Batch size                    | 64                   |
+| Learning rate                 | 0.001                |
+| Loss                          | Binary cross-entropy |
+| Final classical (dense) layer | Yes                  |
+| Compressed layers             | Yes                  |
+| Weighted inputs               | Yes                  |
+| Tanh activation               | Yes                  |
+
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+| (1, 3)     | 56               | 1376 (P100)      | 0.8778   |
+| (1, 6)     | 110              | 2573 (P100)      | 0.8787   |
+| (2, 3)     | 111              | 2375 (V100)      | 0.8789   |
+| (3, 2)     | 112              | 2425 (P100)      | 0.8787   |
+| (6, 1)     | 115              | 2728 (P100)      | 0.8815   |
