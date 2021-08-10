@@ -62,9 +62,9 @@ Unless otherwise stated, the following parameters are used:
 
 
 
-|        Experiment       | Trainable Params |     Time (s) / epoch     | Test AUC |
-| :---------------------: | :--------------: | :----------------------: | :------: |
-|                         |        42        |        1810 (P100)       |  0.8317  |
+| Trainable Params |     Time (s) / epoch     | Test AUC |
+| :--------------: | :----------------------: | :------: |
+|        42        |        1810 (P100)       |  0.8317  |
 
 ![image](https://user-images.githubusercontent.com/19257435/128791219-aaf644fd-dec8-453c-8899-f9beff74b63e.png)
 
