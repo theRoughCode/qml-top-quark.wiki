@@ -33,7 +33,9 @@ Unless otherwise stated, the following parameters are used:
 Similar to the experiments in previous architectures, we see that measuring all qubits gives us similar (but _slightly_ better) performance with lesser trainable parameters.
 
 ![image](https://user-images.githubusercontent.com/19257435/125846525-5c647326-3128-4bf6-ac91-ece3ebeea9f1.png)
+
 There is no difference between the weighted vs non-weighted version, even though the weighted version has almost double the number of parameters. This could be due to a limit with `N = 3` input variables. We should repeat the experiment with `N = 6` to verify.
 
 ![image](https://user-images.githubusercontent.com/19257435/125848972-5e495024-0e79-4a1d-947c-249d0d6126f2.png)
+
 In this plot, we compare the effect the number of layers has on performance. The notation used to describe each experiment is `(L, ec, ac)`. We see that increasing the number of layers did not help. Again, this could change if we increase the number of input features `N`.
