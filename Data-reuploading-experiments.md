@@ -143,6 +143,25 @@ Unless otherwise stated, the following parameters are used:
 | (3, 2)     | 112              | 2425 (P100)      | 0.8787   |
 | (6, 1)     | 115              | 2728 (P100)      | 0.8815   |
 
+#### `D = 6`
+
+Comparing the models with `D = 6`, we see the following results:
+
 ![image](https://user-images.githubusercontent.com/19257435/129780422-a6876cb4-4624-4171-8032-2a4293937154.png)
 
 The performance are similar, but we do see a small increase in performance as we increase the number of qubits.
+
+#### Halving number of parameters
+Let's see how the performance changes as we vary the number of layers. For the 1 qubit case, if we halve the number of layers (and the number of trainable parameters), we get similar results with the `L = 6` case having a marginal improvement:
+
+![image](https://user-images.githubusercontent.com/19257435/129782278-678d4510-9480-48b1-bda3-94849e0ffdb0.png)
+
+#### Doubling the number of parameters
+If we double the number of trainable parameters, we get the following:
+
+![image](https://user-images.githubusercontent.com/19257435/129785729-ebd52b08-a44d-4090-b886-5cb390edb4a5.png)
+
+Doubling the parameters offers similar performance, with the `(6, 2)` case outperforming _slightly_, although, this could be a statistical difference.
+
+#### Re-ordering inputs
+In this experiment, we try re-ordering the inputs such that we assign the next-highest input variable to the next encoding group (i.e. the first group will have variables 1, 4, 7, the second group will have 2, 5, 8, and the third rotation will have 3, 6, 9). This spreads out the "importance" of each encoding group.
