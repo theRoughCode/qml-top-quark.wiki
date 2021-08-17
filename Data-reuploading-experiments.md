@@ -142,3 +142,7 @@ Unless otherwise stated, the following parameters are used:
 | (2, 3)     | 111              | 2375 (V100)      | 0.8789   |
 | (3, 2)     | 112              | 2425 (P100)      | 0.8787   |
 | (6, 1)     | 115              | 2728 (P100)      | 0.8815   |
+
+![image](https://user-images.githubusercontent.com/19257435/129780422-a6876cb4-4624-4171-8032-2a4293937154.png)
+
+The performance are similar, but we do see a small increase in performance as we increase the number of qubits.
