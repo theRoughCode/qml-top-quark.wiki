@@ -137,11 +137,13 @@ Unless otherwise stated, the following parameters are used:
 
 | Experiment | Trainable Params | Time (s) / epoch | Test AUC |
 | :--------: | :--------------: | :--------------: | :------: |
-| (1, 3)     | 56               | 1376 (P100)      | 0.8778   |
 | (1, 6)     | 110              | 2573 (P100)      | 0.8787   |
 | (2, 3)     | 111              | 2375 (V100)      | 0.8789   |
 | (3, 2)     | 112              | 2425 (P100)      | 0.8787   |
 | (6, 1)     | 115              | 2728 (P100)      | 0.8815   |
+| (1, 3)     | 56               | 1376 (P100)      | 0.8778   |
+| (3, 4)     | 220              | 4533 (P100)      | 0.8779   |
+| (6, 2)     | 223              | 4412 (P100)      | 0.8817   |
 
 #### `D = 6`
 
@@ -165,6 +167,11 @@ Doubling the parameters offers similar performance, with the `(6, 2)` case outpe
 
 #### Re-ordering inputs
 In this experiment, we try re-ordering the inputs such that we assign the next-highest input variable to the next encoding group (i.e. the first group will have variables 1, 4, 7, the second group will have 2, 5, 8, and the third rotation will have 3, 6, 9). This spreads out the "importance" of each encoding group.
+
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+| (1, 3)     | 56               | 1131 (P100)      | 0.8781   |
+| (6, 2)     | 223              |       |    |
 
 ![image](https://user-images.githubusercontent.com/19257435/129791411-d3b34ad3-284f-4489-9398-b72da90d7fc5.png)
 
