@@ -171,8 +171,6 @@ In this experiment, we try re-ordering the inputs such that we assign the next-h
 | Experiment | Trainable Params | Time (s) / epoch | Test AUC |
 | :--------: | :--------------: | :--------------: | :------: |
 | (1, 3)     | 56               | 1131 (P100)      | 0.8781   |
-| (6, 2)     | 223              |       |    |
+| (6, 2)     | 223              | 4502 (P100)      | 0.8809   |
 
-![image](https://user-images.githubusercontent.com/19257435/129791411-d3b34ad3-284f-4489-9398-b72da90d7fc5.png)
-
-We see that the re-ordered version offers an improvement, but more experiments would need to be conducted to verify this.
+![image](https://user-images.githubusercontent.com/19257435/130293680-d8a56378-b5da-4039-a5b1-27ecd70c4f6d.png)
