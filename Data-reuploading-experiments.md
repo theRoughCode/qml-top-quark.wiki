@@ -174,3 +174,5 @@ In this experiment, we try re-ordering the inputs such that we assign the next-h
 | (6, 2)     | 223              | 4502 (P100)      | 0.8809   |
 
 ![image](https://user-images.githubusercontent.com/19257435/130293680-d8a56378-b5da-4039-a5b1-27ecd70c4f6d.png)
+
+We see that re-ordering the inputs seems to provide slightly better performance.
