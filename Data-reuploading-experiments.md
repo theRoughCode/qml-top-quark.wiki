@@ -193,3 +193,7 @@ We see a slight improvement in performance in both cases. Next, we should see if
 | :--------: | :--------------: | :--------------: | :------: |
 | (1, 3)     | 56               | 1071 (T4)        | 0.8782   |
 | (6, 2)     | 223              | 4344 (T4)        | 0.8807   |
+
+![image](https://user-images.githubusercontent.com/19257435/130588295-bcc2afd7-b24e-43ff-ae56-9e4111fc517c.png)
+
+We see that combining them gives similar performance and doesn't offer improvements.
