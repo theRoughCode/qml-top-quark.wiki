@@ -176,3 +176,20 @@ In this experiment, we try re-ordering the inputs such that we assign the next-h
 ![image](https://user-images.githubusercontent.com/19257435/130293680-d8a56378-b5da-4039-a5b1-27ecd70c4f6d.png)
 
 We see that re-ordering the inputs seems to provide slightly better performance.
+
+#### Zero-initialization
+We try initializing the weights to 0 instead of randomly to see if we get any improvement.
+
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+| (1, 3)     | 56               | 1128 (P100)      | 0.8779   |
+| (6, 2)     | 223              | 4285 (T4)        | 0.8787   |
+
+![image](https://user-images.githubusercontent.com/19257435/130578360-cdb4f3ff-5238-4b8a-a1c9-2a89fe30ac85.png)
+
+We see a slight improvement in performance in both cases. Next, we should see if combining this zero initialization with the re-ordered variables provides even better performance:
+
+| Experiment | Trainable Params | Time (s) / epoch | Test AUC |
+| :--------: | :--------------: | :--------------: | :------: |
+| (1, 3)     | 56               | 1071 (T4)        | 0.8782   |
+| (6, 2)     | 223              | 4344 (T4)        | 0.8807   |
